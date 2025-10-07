@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Web - Trò chuyện</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/chat.css}">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3>Chat Web</h3>
+                <div class="user-info">
+                    <span id="currentUser"></span>
+                    <button id="logoutBtn" class="btn btn-small">Đăng xuất</button>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchUsers" placeholder="Tìm kiếm người dùng...">
+            </div>
+            
+            <div class="users-list">
+                <div class="user-item ai-user" onclick="selectUser('ai-bot')">
+                    <div class="user-avatar ai-avatar">🤖</div>
+                    <div class="user-details">
+                        <div class="user-name">AI Assistant</div>
+                        <div class="user-status online">Trực tuyến</div>
+                    </div>
+                </div>
+                <div id="usersList"></div>
+            </div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-user-info">
+                    <div class="user-avatar" id="chatUserAvatar">👤</div>
+                    <div class="user-details">
+                        <div class="user-name" id="chatUserName">Chọn người để trò chuyện</div>
+                        <div class="user-status" id="chatUserStatus"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h3>Chào mừng đến với Chat Web!</h3>
+                    <p>Chọn một người dùng từ danh sách bên trái để bắt đầu trò chuyện.</p>
+                    <p>Hoặc chat với AI Assistant để được hỗ trợ tự động.</p>
+                </div>
+            </div>
+            
+            <div class="chat-input-container" id="chatInputContainer" style="display: none;">
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Nhập tin nhắn...">
+                    <button id="sendBtn" class="btn btn-primary">Gửi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script th:src="@{/js/chat.js}"></script>
+</body>
+</html>
